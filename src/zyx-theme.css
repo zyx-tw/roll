@@ -50,15 +50,15 @@
 }
 
 :root {
-  --background: oklch(0.975 0.008 95);
+  --background: oklch(0.993 0.001 90);
   --foreground: oklch(0.24 0.012 60);
   --mark: oklch(0.78 0.16 62);
   --data-low: oklch(0.72 0.15 150);
   --data-mid: oklch(0.78 0.15 80);
   --data-high: oklch(0.68 0.19 25);
   --primary: oklch(0.24 0.012 60);
-  --primary-foreground: oklch(0.975 0.008 95);
-  --muted: oklch(0.945 0.009 90);
+  --primary-foreground: oklch(0.993 0.001 90);
+  --muted: oklch(0.962 0.002 90);
   --muted-foreground: oklch(0.5 0.01 70);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.24 0.012 60 / 12%);
