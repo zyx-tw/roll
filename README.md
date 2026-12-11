@@ -4,7 +4,7 @@
 
 <p><strong>Your photos and videos on your own server, one private timeline per person.</strong></p>
 
-**English** | [繁體中文](README.zh-TW.md)
+**English** | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md)
 
 </div>
 

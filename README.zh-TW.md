@@ -6,7 +6,7 @@
 
 <p><strong>照片和影片放在自己的伺服器，每個人一條私人時間軸。</strong></p>
 
-[English](README.md) | **繁體中文**
+[English](README.md) | **繁體中文** | [简体中文](README.zh-CN.md)
 
 </div>
 
