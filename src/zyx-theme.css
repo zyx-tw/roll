@@ -131,25 +131,6 @@
   }
 }
 
-[data-slot="corner-edge"] {
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  -webkit-mask-image: linear-gradient(
-    var(--edge-direction),
-    #000 35%,
-    transparent
-  );
-  mask-image: linear-gradient(var(--edge-direction), #000 35%, transparent);
-}
-
-[data-slot="corner-edge"][data-edge="top"] {
-  --edge-direction: to bottom;
-}
-
-[data-slot="corner-edge"][data-edge="bottom"] {
-  --edge-direction: to top;
-}
-
 [data-slot="frame-edges"] {
   position: absolute;
   inset: 0;

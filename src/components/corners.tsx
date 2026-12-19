@@ -99,24 +99,6 @@ export function Corner({
   )
 }
 
-/**
- * A transparent 12px backdrop blur fading out over 64px at the viewport edge,
- * under the corners so scrolling content stays behind the shared chrome. Pages that do not scroll leave it off.
- */
-function EdgeFade({ edge }: { edge: "top" | "bottom" }) {
-  return (
-    <div
-      aria-hidden
-      data-slot="corner-edge"
-      data-edge={edge}
-      className={cn(
-        "pointer-events-none fixed inset-x-0 z-40 h-16",
-        edge === "top" ? "top-0" : "bottom-0"
-      )}
-    />
-  )
-}
-
 /*
  * `className` goes on each corner rather than on the <header> or
  * <footer> around them: an entrance animation there would leave a transform
@@ -175,7 +157,7 @@ export function TopCorners({
   markTip = home.startsWith("/") ? "Home" : new URL(home).host,
   trail,
   nav,
-  fade = false,
+  scrolls = false,
   className,
 }: {
   home?: string
@@ -185,19 +167,20 @@ export function TopCorners({
   /** The steps from the home page to this one; none on the home page. */
   trail?: Crumb[]
   nav?: React.ReactNode
-  fade?: boolean
+  /** The page scrolls: the corners sit at its top and scroll away with it. */
+  scrolls?: boolean
   /** On each corner, e.g. an entrance animation or a theme scope. */
   className?: string
 }) {
+  const corner = cn(scrolls && "absolute", className)
   return (
     <header>
-      {fade && <EdgeFade edge="top" />}
       {/* With a trail the corner ends 288px from the right edge, clear of a
           four-item nav, so a long name truncates instead of running into it.
           A phone has no room for both: there the nav marks the page. */}
       <Corner
         at="top-left"
-        className={cn(trail?.length && "gap-2 sm:right-72", className)}
+        className={cn(trail?.length && "gap-2 sm:right-72", corner)}
       >
         <CornerTip tip={markTip}>
           <a
@@ -212,7 +195,7 @@ export function TopCorners({
         {trail && trail.length > 0 && <Trail trail={trail} />}
       </Corner>
       {nav && (
-        <Corner at="top-right" className={className}>
+        <Corner at="top-right" className={corner}>
           {nav}
         </Corner>
       )}
@@ -223,25 +206,64 @@ export function TopCorners({
 /**
  * The bottom corners: secondary links (privacy, source, Markdown) and the
  * copyright, whose tip names its holder. On a narrow screen the links wrap
- * upward instead of running into the copyright.
+ * upward instead of running into the copyright. With `scrolls` they are the
+ * page's last line instead: in the flow, 12px from the bottom, pushed down
+ * by `mt-auto` when the page sits in a `flex min-h-dvh flex-col` box.
  */
 export function BottomCorners({
   links,
   copyrightTip = "zyx",
-  fade = false,
+  scrolls = false,
   className,
 }: {
   links?: React.ReactNode
   copyrightTip?: React.ReactNode
-  fade?: boolean
+  /** The page scrolls: the corners are its last line, not fixed over it. */
+  scrolls?: boolean
   /** On each corner, e.g. an entrance animation or a theme scope. */
   className?: string
 }) {
   const year = new Date().getFullYear()
+  /* A prerendered page keeps the year it was built in; a client render in a
+     later year leaves that text rather than tearing the tree down over one
+     number. */
+  const copyright = (
+    <CornerTip tip={copyrightTip}>
+      <p
+        className="text-muted-foreground tabular-nums"
+        suppressHydrationWarning
+      >
+        © {year}
+      </p>
+    </CornerTip>
+  )
+
+  if (scrolls) {
+    return (
+      <footer className="mt-auto flex items-end gap-5 px-(--gutter) pb-(--gutter) text-body text-foreground">
+        {links && (
+          <CornerScope at="bottom-left">
+            <div
+              className={cn(
+                "flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1",
+                className
+              )}
+            >
+              {links}
+            </div>
+          </CornerScope>
+        )}
+        <CornerScope at="bottom-right">
+          <div className={cn("ml-auto flex items-center", className)}>
+            {copyright}
+          </div>
+        </CornerScope>
+      </footer>
+    )
+  }
 
   return (
     <footer>
-      {fade && <EdgeFade edge="bottom" />}
       {links && (
         // Ends 124px from the right edge: the copyright, its inset and a
         // 20px gap.
@@ -253,17 +275,7 @@ export function BottomCorners({
         </Corner>
       )}
       <Corner at="bottom-right" className={className}>
-        {/* A prerendered page keeps the year it was built in; a client
-            render in a later year leaves that text rather than tearing the
-            tree down over one number. */}
-        <CornerTip tip={copyrightTip}>
-          <p
-            className="text-muted-foreground tabular-nums"
-            suppressHydrationWarning
-          >
-            © {year}
-          </p>
-        </CornerTip>
+        {copyright}
       </Corner>
     </footer>
   )
