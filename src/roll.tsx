@@ -29,7 +29,7 @@ export function RollApp() {
       await post("/api/auth/login/verify", { response })
       await refresh()
     } catch {
-      toast.error("Sign-in failed")
+      toast.error("Login failed")
     }
   }
 
@@ -50,7 +50,7 @@ export function RollApp() {
       const { code } = await post<{ code: string }>("/api/auth/app/code", { challenge: appChallenge })
       window.location.href = `tw.zyx.roll://login?code=${encodeURIComponent(code)}`
     } catch {
-      toast.error("Sign-in failed")
+      toast.error("Login failed")
     }
   }
 
@@ -62,12 +62,12 @@ export function RollApp() {
   return (
     <TaskShell title="roll" wide showTitle={false} bottomCorners={false}>
       <section aria-label="roll" className="fixed inset-0 flex flex-col items-center justify-center gap-3">
-        {me && !me.user && (invite ? <Button onClick={register}>Sign up</Button> : <Button onClick={login}>Sign in</Button>)}
+        {me && !me.user && (invite ? <Button onClick={register}>Sign up</Button> : <Button onClick={login}>Login</Button>)}
         {me?.user && forApp && <Button onClick={toApp}>Back to roll</Button>}
         {me?.user && !forApp && (
           <>
             <p className="text-body">Use the roll app</p>
-            <Button variant="ghost" onClick={logout}>Sign out</Button>
+            <Button variant="ghost" onClick={logout}>Logout</Button>
           </>
         )}
       </section>
