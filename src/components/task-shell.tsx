@@ -26,8 +26,8 @@ export function TaskShell({
   lang?: "en" | "zh-TW"
 }) {
   const chinese = lang === "zh-TW"
-  // A page that scrolls has nothing fixed over it: the top corners scroll
-  // away and the bottom ones close the page.
+  // On a page that scrolls the top corners stay fixed over a solid band
+  // and the bottom ones close the page.
   return (
     <div className="flex min-h-dvh flex-col">
       <a

@@ -167,14 +167,19 @@ export function TopCorners({
   /** The steps from the home page to this one; none on the home page. */
   trail?: Crumb[]
   nav?: React.ReactNode
-  /** The page scrolls: the corners sit at its top and scroll away with it. */
+  /** The page scrolls: the corners stay fixed over a solid band. */
   scrolls?: boolean
   /** On each corner, e.g. an entrance animation or a theme scope. */
   className?: string
 }) {
-  const corner = cn(scrolls && "absolute", className)
+  const corner = className
   return (
-    <header>
+    /* A solid band of the page color, never a fade, keeps the fixed corners
+       readable over the content scrolling under them. */
+    <header
+      data-slot="corner-band"
+      className={cn(scrolls && "fixed inset-x-0 top-0 z-50 h-12 bg-background")}
+    >
       {/* With a trail the corner ends 288px from the right edge, clear of a
           four-item nav, so a long name truncates instead of running into it.
           A phone has no room for both: there the nav marks the page. */}
