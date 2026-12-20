@@ -1,11 +1,11 @@
 [
   {
     "source": "https://ui.zyx.tw/r/base.json",
-    "sha256": "2982fc465cf7e0f14f7d42f7854b57fcdf5d6530adf89c892bb27bb5aa6978af"
+    "sha256": "99341b7ffd2e8571d5348eb73eb02b91fae61373993f5b7c6059f5994a9c1a90"
   },
   {
     "source": "https://ui.zyx.tw/r/corners.json",
-    "sha256": "2e8a4da043e8878897eeea35828dc00bfb16065e41e73288c6fa3311195916d9"
+    "sha256": "aa5542cb594558ca140da04938a55b58f45910638c40ad951f54de3ece1d533b"
   },
   {
     "source": "https://ui.zyx.tw/r/frame.json",
@@ -13,7 +13,7 @@
   },
   {
     "source": "https://ui.zyx.tw/r/layout.json",
-    "sha256": "8a1ca8fcdccf36a35d969638943d93041e372d9a4a057c35d051bd91ba0ec13d"
+    "sha256": "163b8b14a2ce23ec4d8ea5593c018d2b4b5477a1423585f6f6ac632d03315b42"
   },
   {
     "source": "https://ui.zyx.tw/r/spinner.json",
