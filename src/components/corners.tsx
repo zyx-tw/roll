@@ -1,17 +1,33 @@
-import { type At, CornerScope, CornerTip } from "./corner-tip"
+import {
+  type At,
+  CornerMenu,
+  CornerScope,
+  CornerTip,
+  useColumnUnderCorners,
+} from "./corner-tip"
 import { ZyxMark } from "./zyx-mark"
 
 import { cn } from "../lib/utils"
 
-export { CornerTip }
+export { CornerTip, useColumnUnderCorners }
 
 /*
  * The frame every zyx.tw site shares: the logo top left, the page nav top
  * right, secondary links bottom left and the copyright bottom right. Each
- * corner is fixed 12px (`--gutter`) in from the viewport's corner, or from the screen's
+ * corner is fixed one gutter (`--gutter`: 20px on a phone, 32px from lg up)
+ * in from the viewport's corner, or from the screen's
  * when the site wears the TV frame (`tv` on <html>). All corners use
  * text-body (16px on 24px lines). An item in a corner
  * can carry a tip (`CornerTip`), which opens toward the page.
+ *
+ * Where the page's column clears the corners (a wide screen), they are clear
+ * fixed overlays and the page scrolls under them. Where the column runs
+ * under them (`scrolls`, from useColumnUnderCorners), the top corners stay fixed, so the
+ * mark and the nav are one tap away anywhere on the page, over a solid band
+ * of the background that keeps them readable as text passes under them. The
+ * bottom corners become the page's last line instead: Safari 26 on iPhone
+ * draws the page on under its floating toolbar, so a fixed layer at the
+ * bottom of scrolling content shows a seam there.
  */
 
 const AT: Record<At, string> = {
@@ -112,11 +128,15 @@ export type Crumb = { label: string; href?: string }
 /**
  * The path from the mark to the current page, as a shell prints one:
  * `/ WORKS / AINTERN`. Every step but the last is a link. On a phone only
- * the last step shows, and it truncates rather than reach the page nav.
+ * the last step shows, and it truncates rather than reach the page nav; with
+ * a nav that does not fold, a phone shows no trail at all.
  */
-function Trail({ trail }: { trail: Crumb[] }) {
+function Trail({ trail, phone }: { trail: Crumb[]; phone: boolean }) {
   return (
-    <nav aria-label="Breadcrumb" className="min-w-0 max-sm:hidden">
+    <nav
+      aria-label="Breadcrumb"
+      className={cn("min-w-0", !phone && "max-sm:hidden")}
+    >
       <ol className="flex gap-2">
         {trail.map(({ label, href }, index) => {
           const last = index === trail.length - 1
@@ -157,6 +177,7 @@ export function TopCorners({
   markTip = home.startsWith("/") ? "Home" : new URL(home).host,
   trail,
   nav,
+  foldNav = false,
   scrolls = false,
   className,
 }: {
@@ -167,25 +188,36 @@ export function TopCorners({
   /** The steps from the home page to this one; none on the home page. */
   trail?: Crumb[]
   nav?: React.ReactNode
-  /** The page scrolls: the corners stay fixed over a solid band. */
+  /** On a phone, fold the nav behind a MENU link so the trail has room. */
+  foldNav?: boolean
+  /** The page scrolls: a solid band behind the corners keeps them readable. */
   scrolls?: boolean
   /** On each corner, e.g. an entrance animation or a theme scope. */
   className?: string
 }) {
-  const corner = className
   return (
-    /* A solid band of the page color, never a fade, keeps the fixed corners
-       readable over the content scrolling under them. */
+    /* The band is solid, never a fade: Safari tints its status bar from a
+       fixed layer at the top edge, and a fade leaves a seam under it. It
+       is the gutter, a 24px line and the gutter again (64px on a phone,
+       88px from lg up), past the TV bezel when there is one. */
     <header
       data-slot="corner-band"
-      className={cn(scrolls && "fixed inset-x-0 top-0 z-50 h-12 bg-background")}
+      data-screensaver-hide
+      className={cn(
+        scrolls && "fixed inset-x-0 top-0 z-50 h-corner-band bg-background"
+      )}
     >
       {/* With a trail the corner ends 288px from the right edge, clear of a
           four-item nav, so a long name truncates instead of running into it.
-          A phone has no room for both: there the nav marks the page. */}
+          A phone has no room for both: there the nav marks the page, or,
+          folded behind MENU, leaves the trail 96px to the right edge. */}
       <Corner
         at="top-left"
-        className={cn(trail?.length && "gap-2 sm:right-72", corner)}
+        className={cn(
+          trail?.length && "gap-2 sm:right-72",
+          trail?.length && (foldNav || !nav) && "max-sm:right-24",
+          className
+        )}
       >
         <CornerTip tip={markTip}>
           <a
@@ -197,11 +229,22 @@ export function TopCorners({
             <ZyxMark className="h-5 w-auto group-hover:-scale-x-100 motion-safe:transition-transform motion-safe:duration-overlay" />
           </a>
         </CornerTip>
-        {trail && trail.length > 0 && <Trail trail={trail} />}
+        {trail && trail.length > 0 && (
+          <Trail trail={trail} phone={foldNav || !nav} />
+        )}
       </Corner>
       {nav && (
-        <Corner at="top-right" className={corner}>
-          {nav}
+        <Corner at="top-right" className={className}>
+          {foldNav ? (
+            <>
+              <div className="flex max-sm:hidden">{nav}</div>
+              <CornerMenu linkClassName={cornerLink} className="sm:hidden">
+                {nav}
+              </CornerMenu>
+            </>
+          ) : (
+            nav
+          )}
         </Corner>
       )}
     </header>
@@ -245,7 +288,10 @@ export function BottomCorners({
 
   if (scrolls) {
     return (
-      <footer className="mt-auto flex items-end gap-5 px-(--gutter) pb-(--gutter) text-body text-foreground">
+      <footer
+        data-screensaver-hide
+        className="mt-auto flex items-end gap-5 px-(--gutter) pb-(--gutter) text-body text-foreground"
+      >
         {links && (
           <CornerScope at="bottom-left">
             <div
@@ -268,7 +314,7 @@ export function BottomCorners({
   }
 
   return (
-    <footer>
+    <footer data-screensaver-hide>
       {links && (
         // Ends 124px from the right edge: the copyright, its inset and a
         // 20px gap.
