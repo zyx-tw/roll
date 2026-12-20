@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.0](https://github.com/zyx-tw/roll/compare/v0.1.0...v0.2.0) (2026-12-20)
+
+
+### Features
+
+* **layout:** the zyx.tw frame standard from ui.zyx.tw ([#59](https://github.com/zyx-tw/roll/issues/59)) ([bafb966](https://github.com/zyx-tw/roll/commit/bafb96621642dbae14cf0cd6bf0b3ccae0bf0b0f))
+
+
+### Bug fixes
+
+* **copy:** English UI says Login and Logout ([#56](https://github.com/zyx-tw/roll/issues/56)) ([f687d7a](https://github.com/zyx-tw/roll/commit/f687d7a50ccb6aa5db96c10404c8190571cc9115))
+* **corners:** keep the top corners fixed over a solid band on pages that scroll ([#55](https://github.com/zyx-tw/roll/issues/55)) ([bcfa1dc](https://github.com/zyx-tw/roll/commit/bcfa1dcff5725f7ccc64aad84c8c57929bef53ec))
+* **corners:** scroll the corners away instead of a fixed edge fade ([#53](https://github.com/zyx-tw/roll/issues/53)) ([883bae3](https://github.com/zyx-tw/roll/commit/883bae38a4843e08d26457cc0adc258d47805d58))
+* **layout:** theme-color is the page background ([#60](https://github.com/zyx-tw/roll/issues/60)) ([8b415b5](https://github.com/zyx-tw/roll/commit/8b415b568d1b63342f84b6c1ce3b05e0447578f7))
+
 ## [0.1.0](https://github.com/zyx-tw/roll/compare/v0.1.0...v0.1.0) (2026-12-10)
 
 
